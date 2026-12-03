@@ -95,10 +95,7 @@ class SummaryStepTest extends Unit
      */
     protected function createShipmentServiceMock(): CheckoutPageToShipmentServiceInterface
     {
-        return $this->getMockBuilder(CheckoutPageToShipmentServiceBridge::class)
-            ->setConstructorArgs([$this->tester->getShipmentService()])
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new CheckoutPageToShipmentServiceBridge($this->tester->getShipmentService());
     }
 
     /**
