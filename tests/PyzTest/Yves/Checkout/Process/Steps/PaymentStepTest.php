@@ -138,8 +138,6 @@ class PaymentStepTest extends Unit
      */
     protected function getQuoteApprovalCheckerCheckoutPaymentStepEnterPreCheckPluginMock(): CheckoutPaymentStepEnterPreCheckPluginInterface
     {
-        return $this->getMockBuilder(QuoteApprovalCheckerCheckoutPaymentStepEnterPreCheckPlugin::class)
-        ->enableProxyingToOriginalMethods()
-        ->getMock();
+        return new QuoteApprovalCheckerCheckoutPaymentStepEnterPreCheckPlugin();
     }
 }
