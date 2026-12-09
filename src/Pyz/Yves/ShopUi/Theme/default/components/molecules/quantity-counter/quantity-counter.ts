@@ -5,7 +5,6 @@ export default class QuantityCounter extends Component {
     protected incrementButton: HTMLButtonElement;
     protected decrementButton: HTMLButtonElement;
     protected input: HTMLInputElement;
-    protected value: number;
     protected duration = 1000;
     protected timeout = 0;
     protected numberOfDecimalPlaces = 10;
@@ -18,7 +17,6 @@ export default class QuantityCounter extends Component {
         this.formattedNumberInput = <FormattedNumberInput>(
             this.getElementsByClassName(`${this.jsName}__formatted-input`)[0]
         );
-        this.value = this.getValue;
         this.mapEvents();
     }
 
@@ -64,7 +62,7 @@ export default class QuantityCounter extends Component {
     protected delayToSubmit(triggerInput = false): void {
         clearTimeout(this.timeout);
         this.timeout = window.setTimeout(() => {
-            if (this.value === this.getValue) {
+            if (this.renderedValue === this.getValue) {
                 return;
             }
 
@@ -104,6 +102,10 @@ export default class QuantityCounter extends Component {
 
     protected get getValue(): number {
         return this.formattedNumberInput.unformattedValue;
+    }
+
+    protected get renderedValue(): number {
+        return Number(this.input.defaultValue);
     }
 
     protected get autoUpdate(): boolean {

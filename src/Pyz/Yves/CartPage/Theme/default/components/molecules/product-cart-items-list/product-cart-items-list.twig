@@ -2,16 +2,21 @@
 
 {% block cartItem %}
     {% if not cartItem.configuredBundleItem | default %}
+        {% set isQuoteEditable = data.isQuoteEditable and not data.isReadOnly %}
         {% include molecule('product-cart-item', 'CartPage') with {
             data: {
                 list: data.cart,
                 listItem: cartItem,
                 attributes: data.attributes[cartItem.sku] | default([]),
-                canEdit: data.isQuoteEditable and can('ChangeCartItemPermissionPlugin', data.cart.idQuote),
-                canRemove: data.isQuoteEditable and can('RemoveCartItemPermissionPlugin'),
+                canEdit: isQuoteEditable and can('ChangeCartItemPermissionPlugin', data.cart.idQuote),
+                canRemove: isQuoteEditable and can('RemoveCartItemPermissionPlugin'),
                 hasAdditionalTitle: cartItem.cartNote | default(false),
                 currencyIsoCode: data.cart.currency.code | default(null),
-                ajaxTriggerAttribute: data.ajaxTriggerAttribute,
+                ajaxTriggerAttribute: 'data-cart-ajax-form-submitter',
+            },
+            fragment: {
+                memo: [rowMemoSubjects['row-' ~ cartItem.groupKey] ?? cartItem],
+                lazy: true,
             },
         } only %}
     {% endif %}
