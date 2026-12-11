@@ -1,17 +1,18 @@
 {% extends molecule('cart-items-list', 'SprykerShop:CartPage') %}
 
 {% block body %}
-    {% if data.isUpsellingProductsViaAjaxEnabled is not empty %}
+    {% if data.isCartItemsViaAjaxLoadEnabled %}
         {% include molecule('ajax-provider') with {
             class: attributes['provider-class-name'],
             attributes: {
                 'fetch-on-load': true,
+                'send-viewport-height': true,
                 url: path('cart/get-cart-items'),
             },
         } only %}
 
         {% include molecule('ajax-loader') with {
-            modifiers: ['big', 'dynamic'] | merge(data.ajaxTriggerAttribute ? ['viewport-centered'] : []),
+            modifiers: ['big', 'dynamic', 'viewport-centered'],
             attributes: {
                 'provider-class-name': attributes['provider-class-name'],
             },
@@ -26,16 +27,13 @@
         } only %}
 
         <div class="{{ config.jsName }}__container"></div>
-    {% endif %}
-
-    {% if data.isUpsellingProductsViaAjaxEnabled is empty %}
+    {% else %}
         {% include molecule('product-cart-items-list', 'CartPage') with {
             data: {
                 cart: data.cart,
                 cartItems: data.cartItems,
                 isQuoteEditable: data.isQuoteEditable,
                 attributes: data.attributes,
-                ajaxTriggerAttribute: data.ajaxTriggerAttribute,
             },
         } only %}
     {% endif %}

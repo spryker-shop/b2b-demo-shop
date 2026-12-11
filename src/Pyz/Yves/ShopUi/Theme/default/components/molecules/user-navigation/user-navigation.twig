@@ -103,7 +103,7 @@
             {% endwidget %}
         </li>
 
-        <li class="{{ config.name }}__item">
+        <li class="{{ config.name }}__item" {% if shouldShowMiniCart %}data-out-of-band-target="user-navigation-cart"{% endif %}>
             {% if not shouldShowMiniCart %}
                 <a class="{{ config.name }}__link" href="{{ url('cart') }}">
                     <span class="{{ config.name }}__empty-cart">

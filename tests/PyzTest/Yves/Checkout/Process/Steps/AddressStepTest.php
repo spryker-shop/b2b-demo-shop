@@ -330,23 +330,16 @@ class AddressStepTest extends Unit
             $customerClientMock = $this->createCustomerClientMock();
         }
 
-        $addressStepMock = $this->getMockBuilder(AddressStep::class)
-            ->addMethods(['getDataClass'])
-            ->setConstructorArgs([
-                $this->createCalculationClientMock(),
-                $this->createAddressStepExecutorMock($customerClientMock),
-                $this->createAddressStepPostConditionCheckerMock(),
-                $this->createConfigMock(),
-                'address_step',
-                'escape_route',
-                $this->getCheckoutAddressStepEnterPreCheckPlugins(),
-                $this->getCheckoutAddressStepPostExecutePlugins(),
-            ])
-            ->getMock();
-
-        $addressStepMock->method('getDataClass')->willReturn(new QuoteTransfer());
-
-        return $addressStepMock;
+        return new AddressStep(
+            $this->createCalculationClientMock(),
+            $this->createAddressStepExecutorMock($customerClientMock),
+            $this->createAddressStepPostConditionCheckerMock(),
+            $this->createConfigMock(),
+            'address_step',
+            'escape_route',
+            $this->getCheckoutAddressStepEnterPreCheckPlugins(),
+            $this->getCheckoutAddressStepPostExecutePlugins(),
+        );
     }
 
     /**
@@ -364,14 +357,11 @@ class AddressStepTest extends Unit
      */
     protected function createAddressStepExecutorMock($customerClientMock): StepExecutorInterface
     {
-        return $this->getMockBuilder(AddressStepExecutor::class)
-            ->setConstructorArgs([
-                $this->createCustomerServiceMock(),
-                $customerClientMock,
-                $this->getShoppingListItemExpanderPlugins(),
-            ])
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new AddressStepExecutor(
+            $this->createCustomerServiceMock(),
+            $customerClientMock,
+            $this->getShoppingListItemExpanderPlugins(),
+        );
     }
 
     /**
@@ -379,10 +369,7 @@ class AddressStepTest extends Unit
      */
     protected function createAddressStepPostConditionCheckerMock(): PostConditionCheckerInterface
     {
-        return $this->getMockBuilder(PostConditionChecker::class)
-            ->setConstructorArgs([$this->createCustomerServiceMock()])
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new PostConditionChecker($this->createCustomerServiceMock());
     }
 
     /**
@@ -411,10 +398,7 @@ class AddressStepTest extends Unit
      */
     protected function createCustomerServiceMock(): CheckoutPageToCustomerServiceInterface
     {
-        return $this->getMockBuilder(CheckoutPageToCustomerServiceBridge::class)
-            ->setConstructorArgs([$this->tester->getCustomerService()])
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new CheckoutPageToCustomerServiceBridge($this->tester->getCustomerService());
     }
 
     /**
@@ -422,9 +406,7 @@ class AddressStepTest extends Unit
      */
     protected function createCustomerAddressExpanderPluginMock(): AddressTransferExpanderPluginInterface
     {
-        return $this->getMockBuilder(CustomerAddressExpanderPlugin::class)
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new CustomerAddressExpanderPlugin();
     }
 
     /**
@@ -432,9 +414,7 @@ class AddressStepTest extends Unit
      */
     protected function createCompanyUnitAddressExpanderPluginMock(): AddressTransferExpanderPluginInterface
     {
-        return $this->getMockBuilder(CompanyUnitAddressExpanderPlugin::class)
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new CompanyUnitAddressExpanderPlugin();
     }
 
     /**
@@ -463,9 +443,7 @@ class AddressStepTest extends Unit
      */
     protected function getQuoteApprovalCheckerCheckoutAddressStepEnterPreCheckPluginMock(): CheckoutAddressStepEnterPreCheckPluginInterface
     {
-        return $this->getMockBuilder(QuoteApprovalCheckerCheckoutAddressStepEnterPreCheckPlugin::class)
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new QuoteApprovalCheckerCheckoutAddressStepEnterPreCheckPlugin();
     }
 
     /**
