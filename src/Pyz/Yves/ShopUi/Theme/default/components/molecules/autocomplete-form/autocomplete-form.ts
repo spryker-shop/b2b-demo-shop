@@ -5,7 +5,7 @@ import {
     EVENT_SHOW_OVERLAY,
     OverlayEventDetail,
 } from 'ShopUi/components/molecules/main-overlay/main-overlay';
-import { debounce } from 'ShopUi/utils/timing/debounce';
+import debounce from 'lodash-es/debounce';
 
 export default class AutocompleteForm extends Component {
     protected ajaxProvider: AjaxProvider;
