@@ -72,11 +72,14 @@
                 {% widget 'ProductConcreteAddWidget' args [
                     '',
                     'cart.quick_add_to_cart.submit' | trans,
-                    'cart/quick-add',
+                    'cart',
                     true,
                 ] with {
                     data: {
                         ajaxTriggerAttribute: data.ajaxTriggerAttribute,
+                    },
+                    fragment: {
+                        memo: true,
                     },
                 } only %}
                 {% endwidget %}
@@ -101,7 +104,14 @@
             {% endblock %}
 
             {% block contentInner %}
-                {% widget 'ShareCartByLinkWidget' args [data.cart] only %}{% endwidget %}
+                {% widget 'ShareCartByLinkWidget' args [data.cart] with {
+                    fragment: {
+                        memo: [
+                            data.cart.idQuote | default(null),
+                            data.cart.customerReference | default(null),
+                        ],
+                    },
+                } only %}{% endwidget %}
             {% endblock %}
         {% endembed %}
 
@@ -130,6 +140,12 @@
                    ] with {
                         data: {
                             ajaxTriggerAttribute: data.ajaxTriggerAttribute,
+                        },
+                        fragment: {
+                            memo: [
+                                data.cart.idQuote,
+                                data.cart.orderCustomReference | default(null),
+                            ],
                         },
                     } only %}
                     {% endwidget %}
@@ -177,6 +193,12 @@
                     data: {
                         ajaxTriggerAttribute: data.ajaxTriggerAttribute,
                     },
+                    fragment: {
+                        memo: [
+                            data.cart.idQuote,
+                            data.cart.commentThread | default(null),
+                        ],
+                    },
                 } only %}
                 {% endwidget %}
             {% endblock %}
@@ -210,7 +232,13 @@
                         {% widget 'CartCodeFormWidget' args [data.cart] with {
                             data: {
                                 ajaxTriggerAttribute: data.ajaxTriggerAttribute,
-                                redirectRoute: data.ajaxTriggerAttribute ? 'cart/async/view' : null,
+                                redirectRoute: 'cart/async/view',
+                            },
+                            fragment: {
+                                memo: [
+                                    data.cart.idQuote | default(null),
+                                    data.isQuoteEditable,
+                                ],
                             },
                         } only %}
                         {% endwidget %}
@@ -226,7 +254,7 @@
                                 isQuoteEditable: data.isQuoteEditable,
                                 isAccordionItem: false,
                                 ajaxTriggerAttribute: data.ajaxTriggerAttribute,
-                                redirectRoute: data.ajaxTriggerAttribute ? 'cart/async/view' : null,
+                                redirectRoute: 'cart/async/view',
                             },
                         } only %}
                     {% endif %}
@@ -235,6 +263,12 @@
                 {% widget 'CancelOrderAmendmentWidget' args [data.cart] with {
                     data: {
                         buttonClass: 'button button--hollow button--expand spacing-top',
+                    },
+                    fragment: {
+                        memo: [
+                            data.cart.idQuote | default(null),
+                            data.cart.amendmentOrderReference | default(null),
+                        ],
                     },
                 } only %}
                 {% endwidget %}

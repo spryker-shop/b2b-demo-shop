@@ -118,10 +118,7 @@ class ShipmentStepTest extends Unit
      */
     protected function createShipmentStepPostConditionCheckerMock($giftCardItemsCheckerMock): PostConditionCheckerInterface
     {
-        return $this->getMockBuilder(PostConditionChecker::class)
-            ->setConstructorArgs([$this->createShipmentServiceMock(), $giftCardItemsCheckerMock])
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new PostConditionChecker($this->createShipmentServiceMock(), $giftCardItemsCheckerMock);
     }
 
     /**
@@ -129,9 +126,7 @@ class ShipmentStepTest extends Unit
      */
     protected function createGiftCardItemsCheckerMock(): GiftCardItemsCheckerInterface
     {
-        return $this->getMockBuilder(GiftCardItemsChecker::class)
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new GiftCardItemsChecker();
     }
 
     /**
@@ -139,10 +134,7 @@ class ShipmentStepTest extends Unit
      */
     protected function createShipmentServiceMock(): CheckoutPageToShipmentServiceInterface
     {
-        return $this->getMockBuilder(CheckoutPageToShipmentServiceBridge::class)
-            ->setConstructorArgs([$this->tester->getShipmentService()])
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new CheckoutPageToShipmentServiceBridge($this->tester->getShipmentService());
     }
 
     /**
@@ -160,8 +152,6 @@ class ShipmentStepTest extends Unit
      */
     protected function getQuoteApprovalCheckerCheckoutShipmentStepEnterPreCheckPluginMock(): CheckoutShipmentStepEnterPreCheckPluginInterface
     {
-        return $this->getMockBuilder(QuoteApprovalCheckerCheckoutShipmentStepEnterPreCheckPlugin::class)
-            ->enableProxyingToOriginalMethods()
-            ->getMock();
+        return new QuoteApprovalCheckerCheckoutShipmentStepEnterPreCheckPlugin();
     }
 }
