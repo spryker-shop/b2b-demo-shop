@@ -1,0 +1,18 @@
+{% set quantity = getCartQuantity() %}
+{% set cartQuantityText = quantity > 0 ? quantity ~ ' ' : '' %}
+
+{% if findWidget('MiniCartWidget', [cartQuantityText]).isMultiCartAllowed %}
+    <template data-out-of-band="user-navigation-cart">
+        {% widget 'MiniCartWidget' args [cartQuantityText] with {
+            config: {
+                name: 'user-navigation',
+                jsName: 'js-user-navigation',
+            },
+            data: {
+                isAjaxMode: true,
+                parentName: 'user-navigation',
+            },
+        } only %}
+        {% endwidget %}
+    </template>
+{% endif %}

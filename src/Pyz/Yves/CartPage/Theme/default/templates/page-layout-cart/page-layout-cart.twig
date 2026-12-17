@@ -85,7 +85,7 @@
                                     {% widget 'ProductConcreteAddWidget' args [
                                         '',
                                         'cart.quick_add_to_cart.submit' | trans,
-                                        'cart/quick-add',
+                                        'cart',
                                         true,
                                     ] with {
                                         data: {
@@ -200,8 +200,7 @@
                         cartItems: transformedCartItems,
                         isQuoteEditable: data.isQuoteEditable,
                         attributes: data.attributes,
-                        isUpsellingProductsViaAjaxEnabled: data.isCartItemsViaAjaxLoadEnabled,
-                        ajaxTriggerAttribute: ajaxTriggerAttribute,
+                        isCartItemsViaAjaxLoadEnabled: data.isCartItemsViaAjaxLoadEnabled,
                     },
                 } only %}
 
@@ -220,6 +219,16 @@
                     {% widget 'CartDiscountPromotionProductListWidget' args [data.cart, data.request] with {
                         data: {
                             ajaxTriggerAttribute: ajaxTriggerAttribute,
+                        },
+                        fragment: {
+                            memo: [
+                                data.cart.promotionItems | default([]),
+                                data.cart.idQuote | default(null),
+                                data.cart.priceMode | default(null),
+                                data.cart.currency.code | default(null),
+                                data.isQuoteEditable,
+                                data.request.query.all()['attributes'] | default(null),
+                            ],
                         },
                     } only %}
                     {% endwidget %}
@@ -245,15 +254,19 @@
                 data: {
                     cart: data.cart,
                     isUpsellingProductsViaAjaxEnabled: data.isUpsellingProductsViaAjaxEnabled,
-                    ajaxTriggerAttribute: ajaxTriggerAttribute,
+                },
+                fragment: {
+                    memo: [
+                        data.cart.items | default([]) | map(item => item.sku) | merge(data.cart.bundleItems | default([]) | map(item => item.sku)) | reduce((skus, sku) => skus | merge({ (sku): sku }), {}) | sort | join(','),
+                        data.cart.priceMode | default(null),
+                        data.cart.currency.code | default(null),
+                    ],
                 },
             } only %}
         {% endif %}
     {% endif %}
 
-    {% if data.isCartActionsAsyncModeEnabled %}
-        {{ block('ajaxLoader') }}
-    {% endif %}
+    {{ block('ajaxLoader') }}
 {% endblock %}
 
 {% block eventTracker %}

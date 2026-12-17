@@ -14,6 +14,7 @@ use Generated\Shared\Transfer\CustomerTransfer;
 use Generated\Shared\Transfer\ItemTransfer;
 use Generated\Shared\Transfer\ProductConcreteTransfer;
 use Generated\Shared\Transfer\ProductMeasurementSalesUnitTransfer;
+use Generated\Shared\Transfer\ProductPackagingUnitAmountTransfer;
 use Generated\Shared\Transfer\ProductPackagingUnitTransfer;
 use Generated\Shared\Transfer\ProductPackagingUnitTypeTransfer;
 use Generated\Shared\Transfer\QuoteTransfer;
@@ -100,6 +101,10 @@ class SalesUnitCartReorderRestApiFixtures implements FixturesBuilderInterface, F
             SpyProductPackagingUnitEntityTransfer::FK_PRODUCT => $this->productConcreteTransferWithSalesUnit->getIdProductConcreteOrFail(),
             SpyProductPackagingUnitEntityTransfer::FK_PRODUCT_PACKAGING_UNIT_TYPE => $productPackagingUnitTypeTransfer->getIdProductPackagingUnitTypeOrFail(),
             SpyProductPackagingUnitEntityTransfer::FK_LEAD_PRODUCT => $this->productConcreteTransferWithSalesUnit->getIdProductConcreteOrFail(),
+        // Pin amount: the faker default `defaultAmount` => `randomFloat()` in \Generated\Shared\DataBuilder\ProductPackagingUnitAmountBuilder can be 0 and divide-by-zero in PriceChangeExpander on reorder.
+        ], [
+            ProductPackagingUnitAmountTransfer::IS_AMOUNT_VARIABLE => true,
+            ProductPackagingUnitAmountTransfer::DEFAULT_AMOUNT => 1,
         ]);
 
         return (new ProductPackagingUnitTransfer())->fromArray($productPackagingUnitEntityTransfer->toArray(), true);

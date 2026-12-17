@@ -20,6 +20,33 @@ export default class CustomSelect extends Component {
         if (this.autoInit) {
             this.initSelect();
         }
+
+        this.observeSelectMarkup();
+    }
+
+    protected observeSelectMarkup(): void {
+        new MutationObserver(() => this.restoreSelectMarkup()).observe(this, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class'],
+        });
+    }
+
+    protected restoreSelectMarkup(): void {
+        if (!this.isConnected || !this.isInited || this.hasSelectMarkup()) {
+            return;
+        }
+
+        this.isInited = false;
+        this.initSelect();
+    }
+
+    protected hasSelectMarkup(): boolean {
+        return (
+            this.select.classList.contains('select2-hidden-accessible') &&
+            this.getElementsByClassName('select2-container').length > 0
+        );
     }
 
     protected mapEvents(): void {
